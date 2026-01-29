@@ -73,7 +73,7 @@ if __name__ == "__main__":
 ```
 
 ## Basic QuickStart
-
+```python
 import pyglet
 import easycode
 

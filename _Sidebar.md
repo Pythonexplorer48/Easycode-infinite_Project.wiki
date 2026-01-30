@@ -3,6 +3,9 @@
 * [[Installation]]
 * [[Examples]]
 
+# Features
+[[Pygame Features]]
+
 ### Quickstarters
 * [[Pygame QuickStarter]]
 * [[Pyglet QuickStarter]]

@@ -4,7 +4,7 @@
 * [[Examples]]
 
 # Features
-[[Pygame Features]]
+* [[Pygame Features]]
 
 ### Quickstarters
 * [[Pygame QuickStarter]]

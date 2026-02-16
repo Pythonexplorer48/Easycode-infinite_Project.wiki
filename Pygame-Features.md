@@ -2,7 +2,7 @@
 ## **Sprites**
 ### **PygameVisibleVariable**
 **How To Use**                                                                                                                                                                         
-The PygameVisibleVariable is used best with numbers maybe strings containing changing numbers to use it you need to do use a refresh_image attribute first example
+The PygameVisibleVariable is used best with numbers maybe strings containing changing numbers to use it you need to do use a refresh_image attribute example.
 ```python
 import easycode as ec
 import pygame as pg
@@ -116,5 +116,109 @@ This attribute requires 1 positional argument called new_val this is just whatev
 * self.background_color
 * self.x
 * self.y
-* self.current_string
-you can control these variables and adjust them anyway you want however this may lead to errors
+* self.current_string                                                                                                                                                     
+You can control these variables and adjust them anyway you want however this may lead to errors.
+###PygameVisibleList (!please read PygameVisibleVariable before this)
+**How To Use**
+The PygameVisibleList is used best with numbers maybe strings containing changing numbers to use it you need to do use refresh_list and draw attributes example.
+```python
+import easycode as ec
+import pygame as pg
+import sys
+
+pg.init()
+
+W, H = 800, 600
+screen = pg.display.set_mode((W, H))
+pg.display.set_caption("Easycode-infinite PygameVisibleList Example")
+clock = pg.time.Clock()
+
+counter = 0
+counter_by_two = 0
+counter_by_three = 0
+counter_by_four = 0
+variable_group = (counter, counter_by_two, counter_by_three, counter_by_four)
+list = ec.PygameVisibleList("Monospace", 20, (255, 255, 255), 400, 100, variable_group, "vertical", False)
+
+running = True
+while running:
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
+            running = False
+    screen.fill((0, 0, 0))
+    counter += 1
+    counter_by_two += 2
+    counter_by_three += 3
+    counter_by_four += 4
+    variable_group = [counter, counter_by_two, counter_by_three, counter_by_four]
+
+    list.refresh_list(variable_group)
+    list.draw(screen)
+    
+    pg.display.flip()
+    clock.tick(60)
+pg.quit()
+sys.exit
+```
+If you did it correctly you should get 3 variables counting up one counts up by 1 another by 2 another by 3 another by 4.                                               
+**Explaining It**
+The PygameVisibleList has 8 required positional arguments and 3 optional argument that is required for a certain reason.                                                        
+The PygameVisibleList has 6 positonal arguments the same as the PygameVisibleVariable exactly the same because it is actually just a list of PygameVisibleVariable and a optional one is the same Ill explain what there names are and what they are equivalant to of the PygameVisibleVariable.
+* positional argument 1 font = font
+* positional argument 2 fontsize = fontsize
+* positional argument 3 fontcolor = fontcolor
+* positional argument 4 & 5 x, y = x, y
+* positional argument 8 v_bg_tf = background_t_f  
+* positional argument 9 v_bg_color = backgroundcolor                                                                                                                 
+every argument after this is its own but will also state its position
+* variablegroup positional argument 6                                                                                                                                
+This is a list of all your variables so whatever your variables you want are so this can be either a tuple or list of variables the variables themselves don't matter it can be anything so like this.
+```python
+# Import & setup code here
+counter1 = 1
+counter2 = 2
+counter3 = 3
+counter4 = 4
+variablegroup = [counter1, counter2, counter3, counter4]
+list = ec.PygameVisibleList("Arial", 20, (255, 255, 255), 400, 100, variablegroup, "vertical", False)
+# While Loop here
+```
+This if done correctly should give you a list of variables in the order 1 2 3 4.                                                                                     
+* vh positional argument 7                                                                                                                                        
+This is a bitflag standing for vertical or horizontal it can have either 2 inputs "vertical" or "horizontal" if its vertical it displays them top to bottom if horizontal it displays them right to left so like this.                                                                                              
+```python
+# Import & setup code here
+vh = "horizontal"
+list = ec.PygameVisibleList("Arial", 20, (255, 255, 255), 100, 400, [1, 2, 3, 4], vh, False)
+# While Loop here
+```
+This if done correctly should give you a list of 1 2 3 4 in that order but it goes left to right instead of top to bottom.                                            
+* *optional arguments no examples not the optional argument from PygameVisibleVariable though*
+* positional argument 10 l_bg_tf                                                                                                                                    
+While v_bg_tf covers all the variables in a color this will cover the list in a color together instead of segregated also is True or False a boolean.
+* positional argument 11 l_bg_color
+While v_bg_color is the background color of the variables themselves l_bg_color is all of the color for the list so there not segregated ya you can do this if you want.
+**Attributes**
+* refresh_list                                                                                                                                                
+refresh_list has 1 positional argument which is variable_group so ya it is pretty much the same as PygameVisibleVariable's refresh_image.
+* draw                                                                                                                                                               
+draw just is how you draw the list if you try drawing it with a group it acts weird so you use a draw instead no blit either it requires one positional argument surface which ya its just the screen usually in less you name your screen something different.                                                                                                                                            
+**Local Variables**                                                                                                                                       * self.font
+* self.fontsize
+* self.fontcolor
+* self.x
+* self.y
+* self.vh
+* self.v_bg_t_f
+* self.v_bg_color
+* self.l_bg_t_f
+* self.l_bg_color                                                                                                                                                   
+You can control these variables and adjust them anyway you want however this may lead to errors.                                                                       
+**Global Variables**                                                                                                                                      
+* curr_x
+* curr_y
+* spacing
+* all_rects
+* bg_rect
+* combined_rect                                                                                                                                                    
+You can control these variables and adjust them anyway you want however this may lead to errors.

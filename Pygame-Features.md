@@ -117,8 +117,8 @@ This attribute requires 1 positional argument called new_val this is just whatev
 * self.x
 * self.y
 * self.current_string                                                                                                                                                     
-You can control these variables and adjust them anyway you want however this may lead to errors.
-###PygameVisibleList (!please read PygameVisibleVariable before this)
+You can control these variables and adjust them anyway you want however this may lead to errors.                                                                     
+### PygameVisibleList (!please read PygameVisibleVariable before this)
 **How To Use**
 The PygameVisibleList is used best with numbers maybe strings containing changing numbers to use it you need to do use refresh_list and draw attributes example.
 ```python

@@ -160,7 +160,7 @@ while running:
 pg.quit()
 sys.exit
 ```
-If you did it correctly you should get 3 variables counting up one counts up by 1 another by 2 another by 3 another by 4.                                               
+If you did it correctly you should get 4 variables counting up one counts up by 1 another by 2 another by 3 another by 4.                                               
 **Explaining It**
 The PygameVisibleList has 8 required positional arguments and 3 optional argument that is required for a certain reason.                                                        
 The PygameVisibleList has 6 positonal arguments the same as the PygameVisibleVariable exactly the same because it is actually just a list of PygameVisibleVariable and a optional one is the same Ill explain what there names are and what they are equivalant to of the PygameVisibleVariable.
@@ -221,4 +221,132 @@ You can control these variables and adjust them anyway you want however this may
 * all_rects
 * bg_rect
 * combined_rect                                                                                                                                                    
+You can control these variables and adjust them anyway you want however this may lead to errors.                                                                  
+### PygameHealthBar
+**How To Use**
+The PygameHealthBar is great way to display your health its not based off your width you choose just the height but the width is width_per_hp * max_health + 4 which is how you control but if you dont want to do math just choose random numbers it is controlled in pos colors and you can either use update_hp or refresh_bar both are basically the same thing just one is if you prefer and upate method one is if you prefer the refresh method so like this.
+```python
+import easycode as ec
+import pygame as pg
+import sys
+
+pg.init()
+
+W, H = 800, 600
+screen = pg.display.set_mode((W, H))
+pg.display.set_caption("Easycode-infinite PygameVisibleList Example")
+clock = pg.time.Clock()
+
+class Button(ec.PygameClickedCalculator): #! Hello I know that it is not defined yet but it is vey useful PygameClickedCalculator in short gives you 2 new attributes just know that this is why there is a yellow clicked attribute
+    def __init__(self, pos):
+        super().__init__()
+        self.image = pg.Surface((50, 50), pg.SRCALPHA)
+        pg.draw.circle(self.image, (255, 255, 255), (25, 25), 25)
+        self.rect = self.image.get_rect(center = pos)
+
+regen_timer = 0
+button = Button((400, 300))
+current_health = 50
+health = ec.PygameHealthBar(298, 30, 2, 100, current_health, 24, (128, 128, 128), (255, 0, 0))
+
+draw_group = pg.sprite.Group(health, button)
+
+running = True
+while running:
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
+            running = False
+        if button.clicked(event):
+            current_health -= 1
+    screen.fill((0, 0, 0))
+    regen_timer += 1
+
+    if regen_timer >= 30:
+        regen_timer = 0
+        current_health += 1
+
+    health.update_hp(current_health)
+    draw_group.draw(screen)
+    
+    pg.display.flip()
+    clock.tick(60)
+    if current_health == 0:
+        running = False
+        print("you killed the button")
+pg.quit()
+sys.exit
+```
+If you did it correctly you should get a button with a healthbar if you did everytime you click it it goes down after half a second it goes up if it hits 0 then it closes the game and tells you you killed the button
+**Explaining It**                                                                                                                                                 
+The PygameHealthBar has 8 required positional arguments.                                                                                                           
+* x, y                                                                                                                                                            
+x and y is the pos of you health bar if you put it at x is 30 and y is 20 it will be 30 pixels right from the topleft and 20 pixels down from the topleft so like this.
+```python
+# Import & setup code here
+x, y = 100, 40
+health = ec.PygameHealthBar(x, y, 1, 50, 40, 30, (200, 200, 200), (200, 0, 0))
+# While Loop here
+```
+This if done correctly should display a healthbar at x 100 and y 40.
+* width_per_1hp
+width_per_1hp is how wide in pixels a single health point so if its value is 5 then you take away 1 health point now it loses 5 pixels of health so like this.
+```python
+# Import & setup code here
+width_per_1hp = 3
+health = ec.PygameHealthBar(200, 100, width_per_1hp, 50, 40, 30, (200, 200, 200), (200, 0, 0))
+# While Loop here
+```
+This if done correctly should mean now everytime the healthbar loses health it changes by 3 pixels.                                                              
+* max_health                                                                                                                                                         
+max_health tells the healthbar what the max_health is allowing it to limit your max health and tell the size of it so like this.
+```python
+# Import & setup code here
+max_health = 100
+health = ec.PygameHealthBar(200, 100, 1, max_health, 40, 30, (200, 200, 200), (200, 0, 0))
+# While Loop here
+```
+This if done correctly should give you a healthbar with 100 hp.
+* current_health                                                                                                                                           
+current_health tells the healthbar Im at this health right now so based off that information it displays that health so like this.       
+```python
+# Import & setup code here
+current_health = 12
+health = ec.PygameHealthBar(200, 100, 1, 60, current_health, 30, (200, 200, 200), (200, 0, 0))
+# While Loop here
+```
+This if done correctly should display the healthbar's current health as 12.
+* bar_height                                                                                                                                              
+bar_height tells the healthbar how tall it should be I reccommend at least 5 but for example if you set it to 30 that means the bar will be 30 pixels tall.               
+```python
+# Import & setup code here
+bar_height = 40
+health = ec.PygameHealthBar(200, 100, 1, 60, 40, bar_height, (200, 200, 200), (200, 0, 0))
+# While Loop here
+```
+This when done correctly should display a healthbar that is 40 pixels tall.
+* border_color, health_color
+These 2 arguments tell the color of the bar the bar has a border 2 pixels added every side but the border_color tells it what color the border should be and the health_color tells you what color the health should be like this.
+```python
+# Import & setup code here
+border_color, health_color = (255, 0, 255), (0, 255, 255)
+health = ec.PygameHealthBar(200, 100, 1, 60, 40, 24, border_color, health_color)
+# While Loop here
+```
+This if done correctly should give you a health bar that has a purple border and cyan health.                                                                        
+**Attributes**
+* refresh_bar, update_hp
+these are both the exact same attributes with different names all it does is allows you to update the health.                                                                                          
+**Local Variables**                                                                                                                                                 
+* self.x
+* self.y
+* self.w_p_1
+* self.max_h
+* self.height
+* self.b_color
+* self.h_color
+* self.image
+* self.rect                                                                                                                                           
 You can control these variables and adjust them anyway you want however this may lead to errors.
+**Global Variables**                                                                                                                                      
+* draw_health                                                                                                                                                      
+You can control this variable and adjust it anyway you want however this may lead to errors.                                                                                                                                                                                                                                                                                                                                                                              

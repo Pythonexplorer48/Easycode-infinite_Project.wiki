@@ -2,7 +2,7 @@
 Easycode-infinite is a Python library designed to simplify and optimize game development by combining the features of [Pygame](https://www.pygame.org/), [Pyglet](https://www.pyglet.org/), and [Arcade](https://api.arcade.academy/).**
 
 # Quick Links
-* Current Version: v1.0.5
+* Current Version: v1.0.8
 * Official Releases: View on [PyPI](https://pypi.org/project/easycode-infinite/)
 * Updates: Documentation is updated weekly.
 

@@ -12,6 +12,7 @@
 * [[Arcade Changes]]
 
 ## Update plans
+* [[Updates]]
 
 ## Quickstarters
 * [[Pygame QuickStarter]]

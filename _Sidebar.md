@@ -8,6 +8,7 @@
 
 ## Changelog
 * [[Pygame Changes]]
+* [[Pyglet Changes]]
 
 ## Update plans
 

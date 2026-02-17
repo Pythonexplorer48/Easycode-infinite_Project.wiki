@@ -234,7 +234,7 @@ pg.init()
 
 W, H = 800, 600
 screen = pg.display.set_mode((W, H))
-pg.display.set_caption("Easycode-infinite PygameVisibleList Example")
+pg.display.set_caption("Easycode-infinite PygameHealthBar Example")
 clock = pg.time.Clock()
 
 class Button(ec.PygameClickedCalculator): #! Hello I know that it is not defined yet but it is vey useful PygameClickedCalculator in short gives you 2 new attributes just know that this is why there is a yellow clicked attribute
@@ -350,3 +350,41 @@ You can control these variables and adjust them anyway you want however this may
 **Global Variables**                                                                                                                                      
 * draw_health                                                                                                                                                      
 You can control this variable and adjust it anyway you want however this may lead to errors.                                                                                                                                                                                                                                                                                                                                                                              
+### PygameDraggableSlider                                                                                                                                        
+**How To Use**                                                                                                                                                  
+The PygameDraggableSlider has 2 attributes handle_input and get_value it is meant to be able to be dragged to change a number in short so like this.               
+```python
+import easycode as ec
+import pygame as pg
+import sys
+
+pg.init()
+
+W, H = 800, 600
+screen = pg.display.set_mode((W, H))
+pg.display.set_caption("Easycode-infinite PygameDraggableSlider Example")
+clock = pg.time.Clock()
+
+number = 100
+variable = ec.PygameVisibleVariable("Arial", 25, (255, 255, 255), 400, 400, number, False) # ignore this if you have not read visiblevariable yet just put that number and this thing in your code and ignore it
+slider = ec.PygameDraggableSlider((255, 255, 255), 400, 100, 300, 500)
+draw_group = pg.sprite.Group(slider, variable)
+
+running = True
+while running:
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
+            running = False
+        slider.handle_input(event)
+    screen.fill((0, 0, 0))
+    number = int(slider.get_value() * 200)
+    variable.refresh_image(number)
+
+    draw_group.draw(screen)
+    
+    pg.display.flip()
+    clock.tick(60)
+pg.quit()
+sys.exit
+```
+This will give you a number that ranges from 0 to 200 and should give you it based off where you put the draggable slider.

@@ -7,6 +7,7 @@
 * [[Pygame Features]]
 
 ## Changelog
+[[Pygame Changes]]
 
 ## Update plans
 

@@ -1,15 +1,19 @@
-### Getting Started
+## Getting Started
 * [[Home]]
 * [[Installation]]
 * [[Examples]]
 
-# Features
+## Features
 * [[Pygame Features]]
 
-### Quickstarters
+## Changelog
+
+## Update plans
+
+## Quickstarters
 * [[Pygame QuickStarter]]
 * [[Pyglet QuickStarter]]
 * [[Arcade QuickStarter]]
 
-### Other Websites
+## Other Websites
 * [PyPI](https://pypi.org/project/easycode-infinite/)

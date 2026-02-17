@@ -9,6 +9,7 @@
 ## Changelog
 * [[Pygame Changes]]
 * [[Pyglet Changes]]
+* [[Arcade Changes]]
 
 ## Update plans
 
